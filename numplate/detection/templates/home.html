@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>AI Number Plate Detection</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="/static/assets/img/favicon.png" rel="icon">
+  <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="/static/assets/css/main.css" rel="stylesheet">
+  <style>
+    :root { --sp-surface: rgba(255,255,255,.08); --sp-border: rgba(255,255,255,.18); --sp-shadow: 0 18px 50px rgba(0,0,0,.25); }
+    .sp-hero { position: relative; overflow: hidden; }
+    .sp-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(1200px 600px at 20% 15%, rgba(255,255,255,.18), transparent 55%), linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.55)); pointer-events: none; }
+    .sp-hero > img { filter: saturate(1.05) contrast(1.05); transform: scale(1.02); pointer-events: none; }
+    .sp-hero .container { position: relative; z-index: 10; pointer-events: auto; }
+    .sp-glass { background: var(--sp-surface); border: 1px solid var(--sp-border); box-shadow: var(--sp-shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 18px; }
+    .sp-kicker { letter-spacing: .12em; text-transform: uppercase; font-weight: 600; font-size: .78rem; opacity: .9; }
+    .sp-title { font-weight: 800; letter-spacing: -.02em; }
+    .sp-subtitle { opacity: .92; font-size: 1.05rem; }
+    .sp-btn { border-radius: 999px; padding: .85rem 1.15rem; font-weight: 700; }
+    .sp-control { border-radius: 14px; padding: .85rem .95rem; }
+    .sp-help { opacity: .78; }
+  </style>
+
+  <!-- =======================================================
+  * Template Name: Valera
+  * Template URL: https://bootstrapmade.com/valera-free-bootstrap-theme/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="/static/assets/img/logo.png" alt=""> -->
+        <h1 class="sitename">NH SwiftPass</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/" class="active">Home</a></li>
+          <li><a href="/detect">detect</a></li>
+          <!-- <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#team">Team</a></li>
+          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#">Dropdown 1</a></li>
+              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="#">Deep Dropdown 1</a></li>
+                  <li><a href="#">Deep Dropdown 2</a></li>
+                  <li><a href="#">Deep Dropdown 3</a></li>
+                  <li><a href="#">Deep Dropdown 4</a></li>
+                  <li><a href="#">Deep Dropdown 5</a></li>
+                </ul>
+              </li>
+              <li><a href="#">Dropdown 2</a></li>
+              <li><a href="#">Dropdown 3</a></li>
+              <li><a href="#">Dropdown 4</a></li>
+            </ul>
+          </li>
+          <li><a href="#contact">Contact</a></li> -->
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+    
+<main class="main">
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background sp-hero">
+
+      <img src="/static/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+
+      <div class="container text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="sp-glass p-4 p-md-5 text-start">
+              <div class="sp-kicker mb-2">Upload</div>
+              <h1 class="sp-title mb-2">Video for detection</h1>
+              <p class="sp-subtitle mb-4">Choose a video file and start processing. You’ll get a results table and the processed output video.</p>
+
+              <form method="POST" enctype="multipart/form-data" class="row g-3">
+                {% csrf_token %}
+                <div class="col-12">
+                  <label class="form-label fw-semibold" for="video">Video file</label>
+                  <input id="video" type="file" name="video" class="form-control sp-control" accept="video/*" required>
+                  <div class="form-text sp-help">Supported: common video formats (mp4, mov, avi).</div>
+                </div>
+                <div class="col-12 d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
+                  <button type="submit" class="btn btn-light sp-btn">
+                    <i class="bi bi-gear me-2"></i>Process video
+                  </button>
+                  <a href="/" class="btn btn-outline-light sp-btn">
+                    <i class="bi bi-house-door me-2"></i>Back to home
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+  <!-- Footer intentionally removed -->
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/assets/vendor/aos/aos.js"></script>
+  <script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="/static/assets/js/main.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>License Plate Detection</title>
+</head>
+<body>
+    <h1>Upload Video for Detection</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="video" accept="video/*" required>
+        <button type="submit">Process</button>
+    </form>
+</body>
+</html> -->

@@ -40,7 +40,7 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   // --- MODIFIED LINE 1: Define the external link ---
-  const AI_DETECTION_PATH = 'https://www.youtube.com/'; 
+  const AI_DETECTION_PATH = 'http://127.0.0.1:8000/'; 
 
   useEffect(() => {
     if (!user || user.role !== 'admin') {

@@ -1,0 +1,2 @@
+# Browser-playable MP4: visualize_data remuxes OpenCV output via ffmpeg.
+imageio-ffmpeg>=0.4.9
