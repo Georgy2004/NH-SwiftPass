@@ -1,16 +1,32 @@
-# Python
-__pycache__/
-*.pyc
+# Environment files
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
 *.sqlite3
-.venv/
-venv/
+*.db-journal
+*.db-wal
+*.db-shm
 
-# Uploaded media and generated results
-numplate/media/
-numplate/*.csv
-*.mp4
-*.avi
+# Private keys
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
 
-# Environment variables
-.env
-.env.local
+# Android
+local.properties
+keystore.properties
+
+# Node.js
+node_modules/
+dist/
+
+# Supabase
+supabase/.temp/
+
+# Logs
+*.log
